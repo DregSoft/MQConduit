@@ -1,0 +1,82 @@
+<div class="help-panel" id="help-api-panel" role="tabpanel" aria-labelledby="help-api-tab" hidden>
+  <div class="help-intro">
+    <h2>Send actions and read status using the API.</h2>
+    <p>Enable the API listener in <strong>Settings / API listener</strong>. It listens on port <code>34523</code> by default and is available only on this computer unless <strong>Allow network access</strong> is enabled.</p>
+  </div>
+
+  <section class="help-section">
+    <h2>Securing the API with a password</h2>
+    <p>Set an <strong>API password</strong> in Settings and only clients that know it can control MQConduit. The password is never sent over the network, so someone listening in cannot capture it.</p>
+  </section>
+
+  <section class="help-section">
+    <h2>Using Bitfocus Companion</h2>
+    <ol class="quick-start-steps">
+      <li><span>In MQConduit, open <strong>Settings / API listener</strong> and set an <strong>API password</strong>.</span></li>
+      <li><span>In Companion, open the MQConduit module's connection settings and enter the same password.</span></li>
+      <li><span>Save.</span></li>
+    </ol>
+    <p>If the connection stops working, check that both passwords match exactly; they are case-sensitive. If you change the password in MQConduit, change it in Companion too.</p>
+  </section>
+ 
+  <section class="help-section">
+    <h2>If a request is refused</h2>
+    <p>A rejected request returns 401 with a <code>reason</code>:</p>
+    <div class="help-command-list">
+      <div class="help-command-row"><code>session</code><span>MQConduit does not recognise the session. Sessions end when MQConduit restarts, when the password changes, or after an hour without use. Open a new session and retry.</span></div>
+      <div class="help-command-row"><code>signature</code><span>The signature does not match: the password is wrong or the request was altered. Check that the password matches.</span></div>
+      <div class="help-command-row"><code>replay</code><span>That counter was already used. Always increase the counter.</span></div>
+    </div>
+  </section>
+ 
+  <section class="help-section">
+    <h2>Writing your own client</h2>
+    <p>Instead of sending the password, both sides use it to make a signature for every request. Only someone with the password can make a matching signature, and if a request is changed on the way, the signature no longer matches and MQConduit rejects it.</p>
+    <p>Each request also carries a counter that goes up with each request and can be used only once, so a recorded request cannot be replayed later. Counters can arrive slightly out of order, up to 64 behind the highest one seen.</p>
+    <ol class="quick-start-steps">
+      <li><span><strong>Open a session.</strong> Send <code>POST /session</code> with <code>{"client_nonce":"&lt;16 random bytes as 32 lowercase hex characters&gt;"}</code>. Keep the <code>session</code> and <code>server_nonce</code> from the reply. If the reply is <code>{"auth":false}</code>, no password is set and requests need no signature.</span></li>
+      <li><span><strong>Derive the session key.</strong> Compute HMAC-SHA256 with the API password as the key over <code>session\nclient_nonce\nserver_nonce</code>. Here <code>session</code> is the literal word, not the session id. Use the raw 32-byte result as the key.</span></li>
+      <li><span><strong>Sign each request.</strong> Use a counter that starts at 1 and rises with every request. With the session key, sign this UTF-8 message: <code>session-id\ncounter\nMETHOD\npath-and-query\nsha256-body-hex</code>. Hash the exact HTTP body bytes; for GET requests, hash an empty body.</span></li>
+    </ol>
+    <p>Send the session id, the counter in decimal, and the signature in lowercase hex in these headers:</p>
+    <div class="help-command-list">
+      <div class="help-command-row"><code>X-MQConduit-Session</code><span>The session id from <code>POST /session</code>.</span></div>
+      <div class="help-command-row"><code>X-MQConduit-Counter</code><span>The request counter.</span></div>
+      <div class="help-command-row"><code>X-MQConduit-Signature</code><span>Lowercase hexadecimal HMAC-SHA256 signature.</span></div>
+    </div>
+  </section>
+  
+  <section class="help-section">
+    <h2>Endpoints</h2>
+    <div class="help-command-list">
+      <div class="help-command-row"><code>POST /session</code><span>Open a signing session. Send <code>client_nonce</code> as shown under Request signing. Needs no signature.</span></div>
+      <div class="help-command-row"><code>POST /</code><span>Run an action using the same address as OSC. Send a JSON object such as <code>{"address":"/app/Safari/activate","args":[]}</code>; <code>args</code> is optional. The response includes <code>executed</code>. If the action is not already allowed, the reply is 202, 403 or 429 instead (see <strong>When MQConduit asks first</strong>). On macOS, app activate and quit actions also return <code>app</code>, <code>running</code>, and <code>confirmed</code> after waiting up to 4 seconds.</span></div>
+      <div class="help-command-row"><code>GET /status</code><span>Return the app version, MQTT/OSC/API enabled state, MQTT connection state, <code>permission_mode</code> (<code>ask</code>, <code>allow</code> or <code>block</code>), <code>held</code> (how many actions are waiting for an answer) and the last action. The last action clears 10 seconds after its last change, but while it is held it stays until it is answered (at most about 35 seconds).</span></div>
+      <div class="help-command-row"><code>GET /status?app=Safari&amp;app=Spotify</code><span>On macOS, also return an <code>apps</code> object with each requested app's running state. Up to 10 app names can be queried.</span></div>
+    </div>
+  </section>
+
+  <section class="help-section">
+    <h2>When MQConduit asks first</h2>
+    <p>An action that is not already allowed waits for someone at the computer to answer, for up to 30 seconds. MQConduit replies at once and does not wait. <strong>A 202 does not mean the action ran.</strong> It may run later, or never.</p>
+    <div class="help-command-list">
+      <div class="help-command-row"><code>202</code><span>Waiting for an answer. <code>{"status":"held","executed":false,"address":"/keystroke/s/command"}</code></span></div>
+      <div class="help-command-row"><code>403</code><span>Blocked, by a block rule or by Block and log mode. It will not run. <code>{"status":"blocked","executed":false,"address":"/keystroke/s/command"}</code></span></div>
+      <div class="help-command-row"><code>429</code><span>Too many actions are already waiting (5 in all, or 3 from one sender), so this one was dropped. Try again later. <code>{"status":"busy","executed":false,"address":"/keystroke/s/command"}</code></span></div>
+    </div>
+    <p>Typed text in <code>address</code> is replaced by <code>[hidden]</code>. To find out what happened to a held action, poll <code>GET /status</code> and read <code>last_action</code>. It now has a <code>state</code>:</p>
+    <div class="help-command-list">
+      <div class="help-command-row"><code>held</code><span>Still waiting for an answer. <code>executed</code> is <code>false</code>.</span></div>
+      <div class="help-command-row"><code>allowed</code><span>With <code>executed</code> <code>false</code>: allowed, about to run. With <code>executed</code> <code>true</code>: it has run.</span></div>
+      <div class="help-command-row"><code>blocked</code><span>Someone chose Block, or a block rule matched. It did not run.</span></div>
+      <div class="help-command-row"><code>dropped</code><span>No answer in 30 seconds, or the app that should get a key, text or click could not be confirmed. It did not run.</span></div>
+      <div class="help-command-row"><code>error</code><span>It was allowed but failed. <code>error</code> says why.</span></div>
+    </div>
+    <p>Only the latest action is tracked, and it clears 10 seconds after its last change, so poll often. A held action stays visible while it waits (at most about 35 seconds). A newer action replaces an older one. Treat 202 as waiting, not as success.</p>
+  </section>
+
+  <aside class="help-warning">
+    <strong>Protect network access.</strong>
+    <span>HTTP traffic is not encrypted. HMAC authenticates requests but does not hide their contents. Use a trusted network, or a TLS-terminating reverse proxy when traffic needs encryption.</span>
+  </aside>
+</div>

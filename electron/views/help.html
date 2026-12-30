@@ -1,0 +1,26 @@
+<section class="view" id="help-view">
+  <div class="help-sticky">
+    <div class="page-heading">
+      <div><h1>Help</h1></div>
+      <div class="help-find" id="help-find" role="search">
+        <input class="help-find-input" id="help-find-input" type="search" placeholder="Find in Help" aria-label="Find in Help" autocomplete="off" spellcheck="false">
+        <span class="help-find-controls">
+          <button class="quiet-button" id="help-find-prev" type="button" aria-label="Previous match" disabled>Prev</button>
+          <button class="quiet-button" id="help-find-next" type="button" aria-label="Next match" disabled>Next</button>
+          <span class="help-find-count" id="help-find-count" role="status"></span>
+        </span>
+      </div>
+    </div>
+    <div class="help-tabs" role="tablist" aria-label="Help topics">
+      <button class="help-tab" id="help-guide-tab" type="button" role="tab" aria-selected="true" aria-controls="help-guide-panel">Using MQConduit</button>
+      <button class="help-tab" id="help-osc-tab" type="button" role="tab" aria-selected="false" aria-controls="help-osc-panel">OSC reference</button>
+      <button class="help-tab" id="help-api-tab" type="button" role="tab" aria-selected="false" aria-controls="help-api-panel">API</button>
+    </div>
+  </div>
+
+  <!-- @include views/help/guide.html -->
+
+  <!-- @include views/help/osc.html -->
+
+  <!-- @include views/help/api.html -->
+</section>

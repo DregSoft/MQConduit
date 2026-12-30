@@ -1,0 +1,16 @@
+<section class="settings-section" id="settings-permissions">
+  <div class="settings-intro"><div><h2>Permissions</h2><p>What MQConduit does when an action arrives that you have not allowed yet. Saved on this computer only.</p></div></div>
+  <div class="settings-fields">
+    <label class="field"><span>Actions with no rule</span>
+      <select id="permission-mode" aria-describedby="permission-mode-hint">
+        <option value="ask">Ask me</option>
+        <option value="allow">Allow and log</option>
+        <option value="block">Block and log</option>
+      </select>
+    </label>
+    <p class="field-warning" id="permission-mode-warning" hidden>Anything sent to this computer from a sender MQConduit accepts runs without asking: keys, typed text, clicks, app quits and scripts. Only block rules stop it. Use it only on a trusted, closed show network.</p>
+    <small class="field-hint" id="permission-mode-hint">Ask me shows a question at the top of this window and waits 30 seconds for an answer. Allow and log runs anything a rule does not block, with a line in the Activity Feed. Block and log drops anything that is not already allowed, with a line in the Activity Feed; use it when nobody will be at this computer.</small>
+    <ul class="alias-list rule-list" id="rule-list" aria-label="Saved permission rules"></ul>
+    <small class="field-hint">Rules are saved when you answer a question with an Allow or Block choice. A block rule wins over an allow rule. Changes here take effect right away and are not part of Save settings.</small>
+  </div>
+</section>

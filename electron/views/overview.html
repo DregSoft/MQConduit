@@ -1,0 +1,40 @@
+<section class="view active" id="overview-view">
+  <div class="page-heading">
+    <div><h1>Overview</h1></div>
+    <dl class="machine-id" id="machine-id" aria-label="This computer">
+      <div><dt>HOST</dt><dd><button class="copy-chip" id="machine-host" type="button" title="Copy hostname (the MQTT topic)">--</button></dd></div>
+      <div><dt>IP</dt><dd><button class="copy-chip" id="machine-ip" type="button" title="Copy IP address">--</button></dd></div>
+    </dl>
+  </div>
+
+  <div class="status-grid">
+    <article class="status-panel osc-panel">
+      <div class="panel-top"><span class="panel-label">OSC LISTENER</span><span class="light-group"><span class="light-text" id="osc-light-text"></span><span class="status-light" id="osc-light" aria-hidden="true"></span></span></div>
+      <div class="status-line"><span class="status-main"><span class="status-value" id="osc-status" aria-live="polite">Starting…</span><span class="status-sub" id="osc-status-sub"></span></span><button class="status-copy" type="button" aria-label="Copy OSC status">Copy</button></div>
+      <div class="panel-foot"><span>PORT</span><span id="osc-address">8000</span></div>
+    </article>
+    <article class="status-panel api-panel">
+      <div class="panel-top"><span class="panel-label">API LISTENER</span><span class="light-group"><span class="light-text" id="api-light-text"></span><span class="status-light" id="api-light" aria-hidden="true"></span></span></div>
+      <div class="status-line"><span class="status-main"><span class="status-value" id="api-status" aria-live="polite">Starting…</span><span class="status-sub" id="api-status-sub"></span></span><button class="status-copy" type="button" aria-label="Copy API status">Copy</button></div>
+      <div class="panel-foot"><span>PORT</span><span id="api-address">34523</span></div>
+    </article>
+    <article class="status-panel mqtt-panel">
+      <div class="panel-top"><span class="panel-label">MQTT BROKER</span><span class="light-group"><span class="light-text" id="mqtt-light-text"></span><span class="status-light" id="mqtt-light" aria-hidden="true"></span></span></div>
+      <div class="status-line"><span class="status-value" id="mqtt-status" aria-live="polite">Waiting for connection</span><button class="status-copy" type="button" aria-label="Copy MQTT status">Copy</button></div>
+      <div class="panel-foot"><span id="mqtt-broker-label">BROKER</span><span id="mqtt-broker">Not configured</span></div>
+    </article>
+    <article class="status-panel command-panel">
+      <div class="panel-top"><span class="panel-label">LAST ACTION</span><span class="light-group"><span class="light-text" id="command-light-text"></span><span class="status-light" id="command-light" aria-hidden="true"></span></span></div>
+      <div class="status-line"><span class="status-value" id="command-status" aria-live="polite">No actions yet</span><button class="status-copy" type="button" aria-label="Copy last action">Copy</button></div>
+      <div class="panel-foot"><span>SENT</span><span id="command-time">--:--:--</span></div>
+    </article>
+  </div>
+
+  <details class="activity-section" open>
+    <summary class="section-heading activity-toggle"><h2>Activity Feed</h2><span class="feed-count" id="feed-count">0 EVENTS</span></summary>
+    <div class="activity-table">
+      <div class="activity-head"><span>TIME</span><span>SOURCE</span><span>MESSAGE</span></div>
+      <ol class="activity-list" id="activity-list"><li class="empty-state">No events yet. <button class="text-link" type="button" data-go-view="help">See the quick start</button><span class="empty-rule"></span></li></ol>
+    </div>
+  </details>
+</section>

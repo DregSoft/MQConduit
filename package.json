@@ -1,0 +1,11 @@
+{
+  "name": "mqconduit-root",
+  "private": true,
+  "description": "Runs the electron/ scripts from the repository root",
+  "scripts": {
+    "start": "cd electron && npm start",
+    "build": "cd electron && npm run build",
+    "build:win": "cd electron && npm run build:win",
+    "build:mac": "cd electron && npm run build:mac"
+  }
+}

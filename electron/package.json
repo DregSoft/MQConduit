@@ -1,0 +1,82 @@
+{
+  "name": "MQConduit",
+  "version": "26.12.29-4",
+  "private": true,
+  "description": "Electron GUI for MQTT/OSC Control using the Python backend",
+  "main": "main.cjs",
+  "scripts": {
+    "version:sync": "node scripts/sync-version.cjs",
+    "prestart": "npm run version:sync",
+    "start": "electron .",
+    "prebuild:backend": "npm run version:sync",
+    "build:backend": "PYTHONPATH=.. ../venv/bin/pyinstaller --clean --noconfirm --onedir --hidden-import=osc2ascript --hidden-import=globals --hidden-import=ApplicationServices --hidden-import=keyring.backends.macOS --add-data ../VERSION:. --name mqconduit-backend --distpath dist/backend --workpath build/pyinstaller backend.py",
+    "build:backend:win": "..\\venv\\Scripts\\pyinstaller.exe --clean --noconfirm --onedir --paths .. --hidden-import=osc2ascript --hidden-import=globals --hidden-import=keyring.backends.Windows --hidden-import=win32ctypes.pywin32 --add-data \"..\\VERSION;.\" --name mqconduit-backend --distpath dist\\backend --workpath build\\pyinstaller backend.py",
+    "prebuild:win": "npm run version:sync && npm run prepare:mosquitto -- --platform win32 && npm run build:backend:win",
+    "build": "npm run build:win",
+    "build:win": "electron-builder --win --publish never",
+    "prepare:mosquitto": "node scripts/prepare-mosquitto.cjs",
+    "build:mac": "npm run prepare:mosquitto -- --platform darwin && npm run build:backend && electron-builder --mac dmg --arm64"
+  },
+  "devDependencies": {
+    "electron": "^44.9.2",
+    "electron-builder": "^26.7.0",
+    "7zip-bin-full": "26.5.1"
+  },
+  "build": {
+    "appId": "com.mqconduit.desktop",
+    "productName": "MQConduit",
+    "asar": true,
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "renderer.js",
+      "index.html",
+      "assemble.cjs",
+      "views/**",
+      "styles/**",
+      "images/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/backend/mqconduit-backend",
+        "to": "mqconduit-backend"
+      },
+      {
+        "from": "../MQConduit.config.template",
+        "to": "MQConduit.config"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "../images/icon.ico",
+      "artifactName": "MQConduit Setup 26.12.29.4.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "../images/icon.icns",
+      "category": "public.app-category.utilities",
+      "extraResources": [
+        {
+          "from": "dist/mosquitto",
+          "to": "mosquitto"
+        }
+      ],
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "MQConduit uses your local network to connect to MQTT brokers and receive OSC commands."
+      },
+      "artifactName": "MQConduit-26.12.29.4-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "include": "installer.nsh"
+    }
+  }
+}

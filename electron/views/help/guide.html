@@ -1,0 +1,117 @@
+<div class="help-panel" id="help-guide-panel" role="tabpanel" aria-labelledby="help-guide-tab">
+  <div class="help-intro">
+    <h2>Send an action. MQConduit handles the rest.</h2>
+    <p>MQConduit listens for OSC actions over UDP and can receive the same actions through MQTT or the API. It translates supported actions into app launches, keystrokes, text entry, and mouse clicks. Anything you have not allowed yet waits for your answer first (see <strong>Permissions</strong> below).</p>
+  </div>
+
+  <section class="quick-start" aria-labelledby="quick-start-title">
+    <h2 id="quick-start-title">Quick start</h2>
+    <ol class="quick-start-steps">
+      <li><span><strong>Turn on a listener.</strong> Enable OSC, the API or MQTT in Settings.</span><button class="quiet-button" type="button" data-go-view="settings">Go to Settings</button></li>
+      <li><span><strong>Send a test action.</strong> From your controller, send <code class="copy-code" id="quick-start-example">/app/TextEdit/activate</code>. For MQTT, publish it to this computer's hostname.</span></li>
+      <li><span><strong>Say yes.</strong> The first time a sender sends something, MQConduit asks at the top of its window. Choose <strong>Allow once</strong> or one of the Allow choices. See Permissions below.</span></li>
+      <li><span><strong>Watch it arrive.</strong> The Last Action tile on Overview shows the action, its source and the time.</span><button class="quiet-button" type="button" data-go-view="overview">Go to Overview</button></li>
+    </ol>
+  </section>
+
+  <div class="help-columns">
+    <section class="help-section">
+      <h2>Set up OSC</h2>
+      <p>In <strong>Settings / OSC listener</strong>, enable OSC and choose a port. The default is <code>8000</code>. By default, the listener is available only to apps running locally; enable <strong>Allow network access</strong> to accept actions from other devices on the network.</p>
+      <p>Changes to the port or network access apply as soon as you save. You don't need to restart MQConduit.</p>
+    </section>
+    <section class="help-section">
+      <h2>Use MQTT</h2>
+      <p>MQTT settings let you use either a remote broker or the optional local broker. Only one mode is active at a time. Changes to broker details reconnect automatically; use <strong>MQTT &gt; Reconnect MQTT</strong> (<span id="reconnect-shortcut">Ctrl+R</span>) to reconnect manually.</p>
+      <p>MQConduit subscribes to the computer's hostname as an MQTT topic. To send an action to a host, publish the OSC path as the message to the hostname.</p>
+    </section>
+    <section class="help-section">
+      <h2>Use the API</h2>
+      <p>Enable the API listener in <strong>Settings / API listener</strong> to send actions and check status over HTTP. It listens on port <code>34523</code> by default and is local-only unless network access is enabled. See the <strong>API</strong> tab for request signing and endpoint details.</p>
+    </section>
+  </div>
+
+  <section class="help-section help-example-section">
+    <h2>Common actions</h2>
+    <div class="help-examples">
+      <div><code>/app/Spotify/activate</code><span>Open Spotify</span></div>
+      <div><code>/app/Numbers/keystroke/o/command</code><span>Send Command+O to Numbers</span></div>
+      <div><code>/string/hello world</code><span>Type text into the active app</span></div>
+      <div><code>/mouse/click_on/600/130</code><span>Click a screen coordinate</span></div>
+    </div>
+  </section>
+
+  <div class="help-columns">
+    <section class="help-section">
+      <h2>Read the app status</h2>
+      <p><strong>Overview</strong> shows listener and broker status, the last action, and a collapsible Activity Feed. <strong>Log</strong> shows backend output; when local MQTT is enabled, its log has a separate tab.</p>
+      <p>Changes to the OSC and API listeners and to the MQTT broker apply as soon as you save. Named-coordinate file changes reload automatically.</p>
+      <p>If the backend stops responding, use <strong>Backend &gt; Restart Backend</strong> (<span id="restart-backend-shortcut">Ctrl+Shift+R</span>) to stop and relaunch it.</p>
+    </section>
+    <section class="help-section">
+      <h2>Use named clicks</h2>
+      <p>Choose a named-coordinates JSON file in Settings, then send <code>/mouse/click_on/named/Spotify_Play</code> or the app-targeted equivalent  <code>/app/Spotify/mouse/click_on/named/Spotify_Play</code>. Named coordinates make it easier to click specific UI elements consistently. The app ClickPoint is used to define these coordinates.</p>
+    </section>
+  </div>
+
+  <section class="help-section" id="help-permissions">
+    <h2>Permissions: MQConduit asks first</h2>
+    <p>When an action arrives that you have not allowed yet, MQConduit does not run it. It shows a question at the top of its window: who is asking, what they want to do, a Low, Medium or High risk label and a countdown. It also tries to get your attention with a notification and by bouncing the Dock icon or flashing the taskbar button. The window does not jump in front of what you are doing.</p>
+    <p>You have 30 seconds, counted from when the action arrived. If nobody answers, the action is dropped, logged, and never runs late. Actions that are already allowed run straight away. Actions that do nothing, such as a misspelled address, are ignored without a question.</p>
+    <p>Only one question shows at a time. The same action sent again while it waits is added to the same question (shown as x3, for example), and one answer runs it once.</p>
+  </section>
+
+  <div class="help-columns">
+    <section class="help-section">
+      <h2>Your choices</h2>
+      <p><strong>Allow once</strong> runs this one action and saves nothing.</p>
+      <p><strong>Allow&hellip;</strong> opens a list that saves a rule. Each choice is wider than the one above it, and each covers only the sender that asked: <strong>this exact action</strong> (typed text is saved as a code, not as readable text); <strong>this kind of action in this app</strong>; <strong>this kind of action in any app</strong>; and <strong>everything from this sender</strong> (open, quit, click, keys and typing).</p>
+      <p><strong>Block&hellip;</strong> offers <strong>Block this time</strong> (nothing saved) and <strong>Always block this kind of action from this sender</strong>. Escape also means Block this time.</p>
+      <p>If you have no saved rules for a sender yet, there is also a <strong>Trust everything from this source</strong> button. It is the same as the everything choice above.</p>
+      <p><strong>Scripts are approved one at a time, by name.</strong> Allowing a script covers it whatever it is given. Trusting everything from a sender never covers scripts. Scripts run on macOS only.</p>
+      <p>Typed text is hidden in the question. Use <strong>Show</strong> to read it on screen. It is never saved or written to the logs. Logs say only how many characters were typed.</p>
+    </section>
+    <section class="help-section">
+      <h2>Settings / Permissions</h2>
+      <p><strong>Actions with no rule</strong> has three modes. <strong>Ask me</strong> shows the question. <strong>Allow and log</strong> runs anything a block rule does not stop and writes a line in the Activity Feed. It carries a risk: keys, typed text, clicks, app quits and scripts from any sender MQConduit accepts run without asking, so use it only on a trusted, closed show network. <strong>Block and log</strong> drops anything not already allowed and writes a line in the Activity Feed. Use Block and log when nobody will be at the computer to answer.</p>
+      <p>Below it is the list of saved rules. Choose <strong>Remove</strong> to delete one. A block rule always wins over an allow rule. The mode and the list save as soon as you change them. You don't need Save settings.</p>
+      <p>A rule that names an app follows the saved app matches in Settings. If you change or remove a match, the rule is marked <strong>Needs a new approval</strong>, is not used, and you are asked again.</p>
+    </section>
+  </div>
+
+  <div class="help-columns">
+    <section class="help-section">
+      <h2>Before a show</h2>
+      <p>After an update, existing setups start in Ask mode, so every action is asked about until you have trusted its sender. There is no learning mode. Do this before the show:</p>
+      <p>Send one action from each Companion, QLab, script or other controller. When the question appears, choose <strong>Trust everything from this source</strong>, or an Allow choice that fits. Do the same for the API and for MQTT.</p>
+      <p>If nobody will be at the computer, set the mode to <strong>Block and log</strong>. Anything you have already allowed still works, and everything else is blocked. Scripts need their own Allow rule first, even from a trusted sender.</p>
+      <p>To keep the old behaviour, where everything runs, set the mode to <strong>Allow and log</strong>. Anything that reaches MQConduit from an accepted sender will then run, scripts included, so use it only on a trusted, closed show network.</p>
+      <p>Rules go by the sender's address. Give show controllers fixed addresses, or a DHCP reservation in your router. If an address changes, MQConduit asks again, and the old rule stays in the list until you remove it.</p>
+    </section>
+    <section class="help-section">
+      <h2>When many actions arrive</h2>
+      <p>At most 5 questions wait at once, and at most 3 from one sender. More than that are dropped and logged. An API sender gets a 429 reply.</p>
+      <p>While a question is open, clicks, key presses and typing that are already allowed wait too, so they cannot press Allow for someone else. They are dropped after 30 seconds like the rest. At most 50 can wait. Opening and quitting apps is not held up.</p>
+      <p>After you allow a key press, typing or click, MQConduit brings the app that was in front when it arrived (or under the click) back to the front. It checks again just before acting. If it cannot confirm that app, or the 30 seconds are up, the action is dropped.</p>
+    </section>
+  </div>
+
+  <aside class="help-warning">
+    <strong>What permissions cannot do.</strong>
+    <span>Rules go by the sender's address, not by who is really sending. A device with a new address is a new sender.</span>
+    <span>Plain OSC without a password can be faked by anyone on the network who uses a trusted address. Set an OSC password. A device you let in with <code>/connect</code> is also trusted by address.</span>
+    <span>MQTT counts as one sender for everything on the broker. Allowing it allows every device that can publish there.</span>
+    <span>Other software on this computer can click Allow. MQConduit pauses its own clicks and ignores answers in the first half second, but it cannot tell a real click from another program's.</span>
+    <span>A key, text or click goes only to the app that was in front (or under the click) when it arrived. It is dropped if that cannot be confirmed. On Linux this is always so, unless you trust everything from the sender.</span>
+  </aside>
+
+  <aside class="help-warning">
+    <strong>Network access needs care.</strong>
+    <span>OSC and MQTT traffic are not encrypted. Allow network access and expose a local broker only on a trusted network, with suitable firewall rules and changed broker credentials.</span>
+  </aside>
+
+  <section class="help-section">
+    <h2>Support MQConduit</h2>
+    <p>MQConduit is free. If it helps you, you can <a href="https://buymeacoffee.com/dregsoft" target="_blank" rel="noopener noreferrer">buy me a coffee</a>. The link opens in your web browser.</p>
+  </section>
+</div>

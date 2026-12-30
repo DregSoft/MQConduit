@@ -1,0 +1,27 @@
+<section class="view" id="log-view">
+  <div class="page-heading">
+    <div><h1>Log</h1></div>
+    <div class="log-actions">
+      <button class="text-link log-new-pill" id="log-new-pill" type="button" hidden></button>
+      <input class="log-search" id="log-search" type="search" placeholder="Filter lines" aria-label="Filter log lines" autocomplete="off" spellcheck="false">
+      <button class="quiet-button" id="errors-only-button" type="button" aria-pressed="false">Errors only</button>
+      <button class="quiet-button" id="copy-log-button" type="button">Copy lines</button>
+      <button class="quiet-button" id="clear-log-button" type="button">Clear log</button>
+    </div>
+  </div>
+  <div class="log-tabs" role="tablist" aria-label="Log streams">
+    <button class="log-tab" id="backend-log-tab" type="button" role="tab" aria-selected="true" aria-controls="log-panel" data-log-tab="backend">Backend <span class="log-tab-count" id="backend-log-count">0 LINES</span></button>
+    <button class="log-tab" id="local-mqtt-log-tab" type="button" tabindex="-1" role="tab" aria-selected="false" aria-controls="local-mqtt-log-panel" data-log-tab="local-mqtt" hidden>Local MQTT <span class="log-tab-count" id="local-mqtt-log-count">0 LINES</span></button>
+    <button class="log-tab" id="api-log-tab" type="button" tabindex="-1" role="tab" aria-selected="false" aria-controls="api-log-panel" data-log-tab="api" hidden>API <span class="log-tab-count" id="api-log-count">0 LINES</span></button>
+  </div>
+  <p class="log-filter-note" id="log-filter-note" aria-live="polite" hidden></p>
+  <div class="log-panel" id="log-panel" role="tabpanel" aria-labelledby="backend-log-tab">
+    <ol class="log-list" id="log-list"><li class="log-empty">Backend output will appear here.</li></ol>
+  </div>
+  <div class="log-panel" id="local-mqtt-log-panel" role="tabpanel" aria-labelledby="local-mqtt-log-tab" hidden>
+    <ol class="log-list" id="local-mqtt-log-list"><li class="log-empty">Local MQTT output will appear here.</li></ol>
+  </div>
+  <div class="log-panel" id="api-log-panel" role="tabpanel" aria-labelledby="api-log-tab" hidden>
+    <ol class="log-list" id="api-log-list"><li class="log-empty">API output will appear here.</li></ol>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Node and builds
+node_modules/
+/electron/build/
+/electron/dist/
+/electron/release/
+*-backend.spec
+
+# Local files
+.env
+*.log
+.DS_Store
+Thumbs.db

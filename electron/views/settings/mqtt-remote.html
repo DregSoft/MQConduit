@@ -1,0 +1,12 @@
+<section class="settings-section" id="settings-mqtt-remote">
+  <div class="settings-intro"><div><h2>Remote MQTT broker</h2><p>Used when the local broker is disabled.</p></div></div>
+  <div class="settings-fields two-column">
+    <label class="toggle-row"><span><strong>Enable remote MQTT</strong><small>Connect to the configured broker. Turns off the local broker.</small></span><input type="checkbox" name="mqtt"><span class="switch"></span></label>
+    <div class="settings-fields two-column option-group" data-depends-on="mqtt">
+      <label class="field"><span>Broker address</span><input name="mqtt_broker" type="text"></label>
+      <label class="field"><span>Port</span><input name="mqtt_port" type="number" min="1" max="65535"></label>
+      <label class="field"><span>Username</span><input name="mqtt_user" type="text"></label>
+      <label class="field"><span>Password</span><input name="mqtt_password" type="password" autocomplete="new-password"></label>
+    </div>
+  </div>
+</section>

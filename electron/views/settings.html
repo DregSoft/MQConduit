@@ -1,0 +1,25 @@
+<section class="view" id="settings-view">
+  <div class="page-heading settings-heading">
+    <div><h1>Settings</h1>
+      <nav class="settings-jump" aria-label="Jump to section">
+        <button type="button" data-jump="settings-osc">OSC</button>
+        <button type="button" data-jump="settings-api">API</button>
+        <button type="button" data-jump="mqtt">MQTT</button>
+        <button type="button" data-jump="settings-coords">Coordinates</button>
+        <button type="button" data-jump="settings-apps">App names</button>
+        <button type="button" data-jump="settings-permissions">Permissions</button>
+      </nav>
+    </div>
+    <div class="settings-actions"><span class="applied-note" id="applied-note" role="status" hidden></span><button class="quiet-button" id="revert-button" type="button" hidden>Revert</button><button class="primary-button" id="save-button" hidden>Save settings</button></div>
+  </div>
+  <form id="settings-form">
+    <!-- @include views/settings/osc.html -->
+    <!-- @include views/settings/api.html -->
+    <!-- @include views/settings/mqtt-remote.html -->
+    <!-- @include views/settings/mqtt-local.html -->
+    <!-- @include views/settings/coords.html -->
+    <!-- @include views/settings/apps.html -->
+    <!-- @include views/settings/permissions.html -->
+    <p class="settings-message" id="settings-message" role="status"></p>
+  </form>
+</section>

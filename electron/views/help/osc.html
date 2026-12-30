@@ -1,0 +1,51 @@
+<div class="help-panel" id="help-osc-panel" role="tabpanel" aria-labelledby="help-osc-tab" hidden>
+  <div class="help-intro">
+    <h2>OSC address reference</h2>
+    <p>Send an OSC address to the configured listener. If no OSC password is set, any device that can reach the port can send actions, though MQConduit asks you before it runs anything you have not allowed yet (see Permissions in <strong>Using MQConduit</strong>).</p>
+    <p><strong>No reply for held actions.</strong> OSC has no way to answer "waiting for approval". A sender is not told that an action was held, blocked or dropped. Check the Activity Feed on the computer, or use the API, which does reply.</p>
+    <p><strong>Companion.</strong> Set an OSC password in Settings, then enter the same password in the MQConduit module in Companion. The module takes care of the rest. If the connection stops working, check that both passwords match exactly.</p>
+    <p><strong>QLab and TouchOSC.</strong> Send <code>/connect</code> with the OSC password as its one argument. MQConduit replies <code>/connect ok</code>, then accepts plain addresses from that sender until it has been idle for an hour. The password is not encrypted, so use this only on a network you trust. QLab only accepts a 4 digit number as a passcode, so set the OSC password to a 4 digit number for QLab to connect.</p>
+    <p><strong>MQTT.</strong> Use the computer hostname as the topic and send either the raw address or <code>{"OSC":"/app/Spotify/activate"}</code> as JSON. MQTT is unaffected by the OSC password. MQTT counts as one sender for every device on the broker.</p>
+    <p><strong>MQTT return topic.</strong> MQConduit publishes progress to the topic <code>return</code>. Each action is echoed with any typed text replaced by <code>[hidden]</code>, followed by lines such as <code>Outgoing Command:typed 5 characters</code>. When an action is asked about, you also get <code>Held: key from OSC:192.0.2.20</code>, <code>Blocked: &hellip;</code> or <code>Dropped: &hellip;</code> lines. They name the kind of action and the sender, never the text.</p>
+  </div>
+
+  <div class="help-command-list">
+    <div class="help-command-row"><code>/app/&lt;AppName&gt;/activate</code><span>Launch or activate an application.</span></div>
+    <div class="help-command-row"><code>/app/&lt;AppName&gt;/keystroke/&lt;key&gt;/&lt;modifier&gt;...</code><span>Activate an app and send a key, optionally with modifiers.</span></div>
+    <div class="help-command-row"><code>/app/&lt;AppName&gt;/string/&lt;text&gt;[/&lt;key&gt;]</code><span>Activate an app, type text, and optionally press a final key. The text may contain <code>/</code>; a key name at the end, such as <code>return</code>, is pressed. Write <code>%2F</code> for a <code>/</code> just before a word that is also a key name.</span></div>
+    <div class="help-command-row"><code>/app/&lt;AppName&gt;/click_on/&lt;x&gt;/&lt;y&gt;</code><span>Activate an app, make it fill the screen, and click a screen coordinate.</span></div>
+    <div class="help-command-row"><code>/app/&lt;AppName&gt;/click_on/named/&lt;name&gt;</code><span>Activate an app, make it fill the screen, and click a named coordinate.</span></div>
+    <div class="help-command-row"><code>/app/&lt;AppName&gt;/save</code><span>Activate an app and send its save shortcut.</span></div>
+    <div class="help-command-row"><code>/app/&lt;AppName&gt;/hide</code><span>Hide an app. On Windows this minimizes it to the taskbar.</span></div>
+    <div class="help-command-row"><code>/keystroke/&lt;key&gt;/&lt;modifier&gt;...</code><span>Send a key to the active app. Modifiers can be combined.</span></div>
+    <div class="help-command-row"><code>/string/&lt;text&gt;[/&lt;key&gt;]</code><span>Type text into the active app; the text may contain <code>/</code>. A key name at the end, such as <code>return</code>, is pressed. Write <code>%2F</code> for a <code>/</code> just before a word that is also a key name.</span></div>
+    <div class="help-command-row"><code>/mouse/click_on/&lt;x&gt;/&lt;y&gt;</code><span>Click a screen coordinate.</span></div>
+    <div class="help-command-row"><code>/mouse/click_on/named/&lt;name&gt;</code><span>Click a named coordinate from the selected JSON file.</span></div>
+    <div class="help-command-row" data-os="darwin"><code>/script/&lt;ScriptName&gt;[/&lt;arguments&gt;...]</code><span>Run a <code>.scpt</code> file from the user's MQConduit scripts folder on macOS.</span></div>
+  </div>
+
+  <div class="help-platform-note"><strong>Platform notes</strong><span>OSC HMAC signatures do not encrypt packet contents. App activation and common input actions are handled differently by each operating system. Linux app launches require an executable basename in <code>LINUX_APP_ALLOWLIST</code> in the user config. App hide and scripts are macOS-specific. Some app commands are unsupported on Windows.</span></div>
+
+  <section class="help-section help-examples-reference">
+    <div class="help-examples">
+      <div><code>/app/Spotify/activate/hide</code><span>Open Spotify, then hide it. On Windows this minimizes it.</span></div>
+      <div><code>/keystroke/tab/command/shift</code><span>Send Command+Shift+Tab.</span></div>
+      <div><code>/app/Spotify/click_on/600/130</code><span>Click at the given screen position in Spotify.</span></div>
+      <div><code>/app/Spotify/click_on/named/Spotify_Play</code><span>Click a saved named coordinate in Spotify.</span></div>
+    </div>
+  </section>
+
+  <details class="help-key-details">
+    <summary>Supported key names</summary>
+    <p class="key-note">Letters, digits, function keys and printable punctuation also work as key names.</p>
+    <div class="key-groups">
+      <div class="key-group"><h3>Modifiers</h3><p><code>alt</code>, <code>altleft</code>, <code>altright</code>, <code>ctrl</code>, <code>ctrlleft</code>, <code>ctrlright</code>, <code>shift</code>, <code>shiftleft</code>, <code>shiftright</code>, <code>win</code>, <code>winleft</code>, <code>winright</code>, <code>command</code>, <code>option</code>, <code>optionleft</code>, <code>optionright</code>, <code>fn</code></p></div>
+      <div class="key-group"><h3>Navigation and editing</h3><p><code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>home</code>, <code>end</code>, <code>pageup</code>, <code>pagedown</code>, <code>pgup</code>, <code>pgdn</code>, <code>insert</code>, <code>delete</code>, <code>del</code>, <code>backspace</code>, <code>tab</code>, <code>enter</code>, <code>return</code>, <code>esc</code>, <code>escape</code>, <code>space</code>, <code>clear</code></p></div>
+      <div class="key-group"><h3>Function and system</h3><p><code>help</code>, <code>print</code>, <code>printscreen</code>, <code>prntscrn</code>, <code>prtsc</code>, <code>prtscr</code>, <code>pause</code>, <code>sleep</code>, <code>select</code>, <code>execute</code>, <code>apps</code>, <code>accept</code></p></div>
+      <div class="key-group"><h3>Numpad and locks</h3><p><code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code>, <code>decimal</code>, <code>separator</code>, <code>numlock</code>, <code>capslock</code>, <code>scrolllock</code></p></div>
+      <div class="key-group"><h3>Media and launch</h3><p><code>playpause</code>, <code>nexttrack</code>, <code>prevtrack</code>, <code>stop</code>, <code>volumeup</code>, <code>volumedown</code>, <code>volumemute</code>, <code>launchapp1</code>, <code>launchapp2</code>, <code>launchmail</code>, <code>launchmediaselect</code></p></div>
+      <div class="key-group"><h3>Browser</h3><p><code>browserback</code>, <code>browserfavorites</code>, <code>browserforward</code>, <code>browserhome</code>, <code>browserrefresh</code>, <code>browsersearch</code>, <code>browserstop</code></p></div>
+      <div class="key-group"><h3>Input methods</h3><p><code>convert</code>, <code>nonconvert</code>, <code>final</code>, <code>hanguel</code>, <code>hangul</code>, <code>hanja</code>, <code>junja</code>, <code>kana</code>, <code>kanji</code>, <code>modechange</code>, <code>yen</code></p></div>
+    </div>
+  </details>
+</div>

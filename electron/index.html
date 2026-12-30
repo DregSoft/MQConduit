@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <title>MQConduit</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <button class="brand-button" id="about-button" type="button" data-tip="About MQConduit" aria-label="About MQConduit">
+        <img class="brand-mark" src="images/MQConduit-logo.svg" alt="" draggable="false">
+      </button>
+      <div class="rail-divider"></div>
+      <button class="rail-button active" data-view="overview" data-tip="Overview" aria-label="Overview" aria-current="page"><span class="rail-home-icon" aria-hidden="true"></span></button>
+      <button class="rail-button" data-view="settings" data-tip="Settings" aria-label="Settings"><span class="rail-settings-icon" aria-hidden="true"></span><span class="rail-dirty-dot" id="settings-dirty-dot" aria-hidden="true" hidden></span></button>
+      <button class="rail-button" data-view="log" data-tip="Log" aria-label="Log"><span class="rail-log-icon" aria-hidden="true"></span></button>
+      <button class="rail-button" data-view="help" data-tip="Help" aria-label="Help"><span class="rail-help-icon" aria-hidden="true">?</span></button>
+      <div class="rail-spacer"></div>
+      <button class="rail-button" id="theme-button" type="button" aria-haspopup="menu" aria-expanded="false"><span class="rail-theme-icon" aria-hidden="true"></span></button>
+    </aside>
+    <div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme" hidden>
+      <button class="theme-menu-item" type="button" role="menuitemradio" data-theme-choice="system"><span class="theme-menu-icon theme-menu-system" aria-hidden="true"></span>System</button>
+      <button class="theme-menu-item" type="button" role="menuitemradio" data-theme-choice="light"><span class="theme-menu-icon theme-menu-light" aria-hidden="true"></span>Light</button>
+      <button class="theme-menu-item" type="button" role="menuitemradio" data-theme-choice="dark"><span class="theme-menu-icon theme-menu-dark" aria-hidden="true"></span>Dark</button>
+    </div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>MQConduit</span><i>/</i><strong id="view-label">OVERVIEW</strong></div>
+        <div class="topbar-state"><span class="pulse-dot" id="backend-dot"></span><span id="backend-state" aria-live="polite">Starting backend</span></div>
+      </header>
+
+      <div class="alert-strip" id="alert-strip" role="alert" hidden>
+        <span class="alert-text" id="alert-text"></span>
+        <button class="quiet-button alert-action" id="alert-restart" type="button" hidden>Restart backend</button>
+        <button class="quiet-button alert-action" id="alert-goto" type="button" hidden>Go to Settings</button>
+        <button class="quiet-button alert-action" id="alert-dismiss" type="button">Dismiss</button>
+      </div>
+      <div class="alert-strip match-strip" id="match-strip" role="status" hidden>
+        <span class="alert-text" id="match-text"></span>
+        <button class="quiet-button alert-action" id="match-use" type="button">Use</button>
+        <button class="quiet-button alert-action" id="match-choose" type="button">Choose app…</button>
+        <button class="quiet-button alert-action" id="match-dismiss" type="button">Dismiss</button>
+      </div>
+
+      <section class="alert-strip permission-strip" id="permission-strip" role="alertdialog" aria-labelledby="permission-sentence" aria-describedby="permission-notes" hidden>
+        <div class="permission-head">
+          <span class="risk-tag" id="permission-risk"></span>
+          <p class="permission-sentence" id="permission-sentence"></p>
+          <p class="permission-meta"><span id="permission-repeat" hidden></span><span id="permission-more" hidden></span><span id="permission-timer" aria-hidden="true"></span></p>
+        </div>
+        <div class="permission-notes" id="permission-notes">
+          <p class="permission-note" id="permission-expiry">If nobody answers within 30 seconds, this is dropped and does not run.</p>
+          <p class="permission-note" id="permission-unknown" hidden></p>
+        </div>
+        <div class="permission-reveal" id="permission-reveal" hidden>
+          <button class="quiet-button alert-action" id="permission-reveal-button" type="button" aria-expanded="false">Show</button>
+          <code class="permission-secret" id="permission-secret" hidden></code>
+        </div>
+        <p class="permission-error" id="permission-error" role="status"></p>
+        <div class="permission-actions">
+          <button class="primary-button alert-action" id="permission-once" type="button">Allow once</button>
+          <span class="permission-menu-wrap" id="permission-allow-wrap">
+            <button class="quiet-button alert-action" id="permission-allow-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="permission-allow-menu">Allow&hellip;</button>
+            <div class="theme-menu permission-menu" id="permission-allow-menu" role="menu" aria-label="Allow and remember" hidden></div>
+          </span>
+          <span class="permission-menu-wrap" id="permission-block-wrap">
+            <button class="quiet-button alert-action" id="permission-block-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="permission-block-menu">Block&hellip;</button>
+            <div class="theme-menu permission-menu" id="permission-block-menu" role="menu" aria-label="Block" hidden></div>
+          </span>
+        </div>
+        <div class="permission-trust" id="permission-trust" hidden>
+          <button class="quiet-button alert-action" id="permission-trust-button" type="button">Trust everything from this source</button>
+          <small>You have no saved rules for this sender yet. Trusting it lets it open, quit, click, press keys and type without asking again. Scripts and unrecognised commands are still asked about.</small>
+        </div>
+      </section>
+
+      <!-- @include views/overview.html -->
+
+      <!-- @include views/settings.html -->
+
+      <!-- @include views/log.html -->
+
+      <!-- @include views/help.html -->
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="toast toast-action" id="undo-toast" role="status"><span id="undo-text"></span><button class="text-link" id="undo-button" type="button">Undo</button></div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

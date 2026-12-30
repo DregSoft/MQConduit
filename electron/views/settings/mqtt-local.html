@@ -1,0 +1,13 @@
+<section class="settings-section" id="settings-mqtt-local">
+  <div class="settings-intro"><div><h2>Local MQTT broker</h2><p>Install the optional Mosquitto broker to host MQTT for this computer and other devices on your network.</p></div></div>
+  <div class="settings-fields two-column">
+    <label class="toggle-row"><span><strong>Enable local MQTT</strong><small>Host locally and connect MQConduit to this broker. Turns off Remote MQTT.</small></span><input type="checkbox" name="local_mqtt"><span class="switch"></span></label>
+    <div class="mosquitto-install-control" id="mosquitto-install-control" hidden><button class="quiet-button" id="install-mosquitto-button" type="button">Install Mosquitto</button></div>
+    <div class="settings-fields two-column local-mqtt-options" id="local-mqtt-options" hidden>
+      <label class="field local-mqtt-port"><span>Broker port</span><input name="local_mqtt_port" type="number" min="1" max="65535"></label>
+      <label class="field local-mqtt-user"><span>Username</span><input name="local_mqtt_user" type="text" autocomplete="username"></label>
+      <label class="field local-mqtt-password"><span>Password</span><input name="local_mqtt_password" type="password" autocomplete="new-password"></label>
+      <p class="security-note">Host clients use localhost; other devices use this computer's IP address or hostname and port. MQTT traffic is not encrypted, so use only on a trusted network and allow the port through your firewall if needed.</p>
+    </div>
+  </div>
+</section>

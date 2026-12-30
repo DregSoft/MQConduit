@@ -1,0 +1,14 @@
+<section class="settings-section" id="settings-api">
+  <div class="settings-intro"><div><h2>API listener</h2><p>Incoming JSON over HTTP, with an optional request-signing password.</p></div></div>
+  <div class="settings-fields">
+    <label class="toggle-row"><span><strong>Enable API</strong><small>Start the HTTP action listener</small></span><input type="checkbox" name="api"><span class="switch"></span></label>
+    <div class="settings-fields option-group" data-depends-on="api">
+      <label class="toggle-row"><span><strong>Allow network access</strong><small>Listens on every interface; reachable devices can send actions</small></span><input type="checkbox" name="allow_api_network"><span class="switch"></span></label>
+      <p class="field-warning" data-warns="allow_api_network" hidden>Any device on your network can reach this API. Requests are signed but not encrypted, so use a password and a trusted network.</p>
+      <label class="field"><span>API port</span><input name="api_port" type="number" min="1" max="65535"></label>
+      <label class="field"><span>API signing password</span><input name="api_password" type="password" autocomplete="new-password"></label>
+      <label class="toggle-row"><span><strong>Remove API password</strong><small>Allow requests without a password</small></span><input type="checkbox" name="clear_api_password"><span class="switch"></span></label>
+      <p class="field-warning" data-warns="clear_api_password" hidden>The saved API password will be removed when you save. Anything that can reach this listener can then run actions.</p>
+    </div>
+  </div>
+</section>

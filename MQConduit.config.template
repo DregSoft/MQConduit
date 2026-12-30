@@ -1,0 +1,2 @@
+{"OSC_IP":"127.0.0.1", "OSC_PORT":8000, "API":true, "API_PORT":34523, "API_PASWD":"", "MQTT_BROKER":"example.local",
+"MQTT_PORT":1883, "MQTT_USER":"mqtt_user", "MQTT_PASWD":"", "LOCAL_MQTT":false, "LOCAL_MQTT_PORT":1883, "LOCAL_MQTT_USER":"mqtt_user", "LOCAL_MQTT_PASWD":"", "OSC":false, "MQTT":false, "LINUX_APP_ALLOWLIST":[], "OSC_PASWD":"", "CLICK_MODE":"maximize", "RESTORE_WINDOW":false}

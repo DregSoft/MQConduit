@@ -1,0 +1,15 @@
+<section class="settings-section" id="settings-coords">
+  <div class="settings-intro"><div><h2>Named coordinates</h2><p>File used for named mouse actions.</p></div></div>
+  <div class="settings-fields">
+    <label class="field"><span>Named coordinates file</span><input name="named_coords_file" type="text" required spellcheck="false" autocomplete="off"><span class="field-row"><button type="button" id="browse-coords-button">Browse...</button><button type="button" id="reset-coords-button">Reset to default</button></span></label>
+    <div class="field" data-os="darwin">
+      <span class="field-label-row"><label for="click-mode">App click mode</label><button type="button" class="info-tip" aria-label="About App click mode" aria-describedby="click-mode-tip">i</button><span class="info-tip-text" id="click-mode-tip" role="tooltip">Before an app click such as <code>/app/&lt;app&gt;/click_on</code>, MQConduit makes the app's window fill the screen so coordinates land in the same place every time.<br><br><strong>Maximize</strong> resizes the window to fill the screen below the menu bar and keeps it on the current desktop. It is the fastest.<br><strong>Full screen</strong> uses macOS full screen, which moves the app to its own Space.<br><br>Apps that cannot use the chosen mode fall back to the other one or to their own View &gt; Full Screen command (for example Live Professor). A window that already fills the screen is clicked as it is.<br><br>Record named coordinates with the app in the mode you choose here, so they match where the window's contents sit.</span></span>
+      <select id="click-mode" name="click_mode">
+        <option value="maximize">Maximize</option>
+        <option value="fullscreen">Full screen</option>
+      </select>
+      <small class="field-hint">How an app's window fills the screen before an app click.</small>
+    </div>
+    <label class="toggle-row" for="restore-window"><span><span class="field-label-row"><strong>Restore window after click</strong><button type="button" class="info-tip" data-os="win32" aria-label="About app clicks on Windows" aria-describedby="restore-window-tip">i</button><span class="info-tip-text" data-os="win32" id="restore-window-tip" role="tooltip">Before an app click such as <code>/app/&lt;app&gt;/click_on</code>, MQConduit maximizes the app's window so coordinates land in the same place every time. A window that is already maximized is clicked as it is.<br><br>Record named coordinates with the app maximized, so they match where the window's contents sit.</span></span><small>After an app click, put the app's window back to its earlier size and position. Each click then has to fill the screen again, so it is slower.</small></span><input type="checkbox" id="restore-window" name="restore_window"><span class="switch"></span></label>
+  </div>
+</section>

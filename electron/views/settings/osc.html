@@ -1,0 +1,14 @@
+<section class="settings-section" id="settings-osc">
+  <div class="settings-intro"><div><h2>OSC listener</h2><p>Incoming OSC action address and access.</p></div></div>
+  <div class="settings-fields">
+    <label class="toggle-row"><span><strong>Enable OSC</strong><small>Start the local UDP action listener</small></span><input type="checkbox" name="osc"><span class="switch"></span></label>
+    <div class="settings-fields option-group" data-depends-on="osc">
+      <label class="toggle-row"><span><strong>Allow network access</strong><small>Listens on every interface; reachable devices can send actions</small></span><input type="checkbox" name="allow_osc_network"><span class="switch"></span></label>
+      <p class="field-warning" data-warns="allow_osc_network" hidden>Any device on your network can send actions to this computer. OSC is not encrypted, so use a password and a trusted network.</p>
+      <label class="field"><span>OSC port</span><input name="osc_port" type="number" min="1" max="65535"></label>
+      <label class="field"><span>OSC signing password</span><input name="osc_password" type="password" autocomplete="new-password"><small class="field-hint">QLab only accepts a 4 digit number as a passcode. Use one if QLab will connect.</small></label>
+      <label class="toggle-row"><span><strong>Remove OSC password</strong><small>Allow OSC actions without a password</small></span><input type="checkbox" name="clear_osc_password"><span class="switch"></span></label>
+      <p class="field-warning" data-warns="clear_osc_password" hidden>The saved OSC password will be removed when you save. Anything that can reach this listener can then run actions.</p>
+    </div>
+  </div>
+</section>

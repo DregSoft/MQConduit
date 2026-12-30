@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 665.834 454.895">
+  <defs>
+    <style>
+      .cls-1{fill:none;stroke:#0099cc;stroke-width:40;stroke-linejoin:round}
+      .cls-2{fill:none;stroke:#9933ff;stroke-width:40;stroke-linejoin:round}
+      .cls-3{fill:none;stroke:#ff6600;stroke-width:40;stroke-linejoin:round}
+      .cls-4{fill:#0099cc}
+    </style>
+  </defs>
+  <title>mqconduit_icon_flat.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="cyan-route" d="M39.15 61.433 L151.15 61.433 C218.15 61.433 245.15 83.433 279.15 126.433 L369.15 238.433 C403.15 281.433 434.15 301.433 480.15 301.433 L505.569 301.433" class="cls-1"/>
+    <path id="center-route" d="M46.09 225.904 L505.569 225.904" class="cls-2"/>
+    <path id="orange-route" d="M39.15 390.074 L151.15 390.074 C218.15 390.074 245.15 368.074 279.15 325.074 L369.15 215.074 C403.15 172.074 434.15 150.074 480.15 150.074 L505.569 150.074" class="cls-3"/>
+    <path id="output-arrow" d="M515.15 114.904 L653.15 225.904 L515.15 336.904 Z" class="cls-4"/>
+  </g>
+</svg>
